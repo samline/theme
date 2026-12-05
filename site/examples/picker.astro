@@ -81,6 +81,32 @@ import './_shared.css'
     font-size: 0.875rem;
   }
   select {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font: inherit;
+    cursor: pointer;
+  }
+  select {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background-image:
+      linear-gradient(45deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem)),
+      linear-gradient(135deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem));
+    background-position:
+      right 1.375rem center,
+      right 1rem center;
+    background-size: 0.375rem 0.375rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  /* Forced colors drop background images: keep the native arrow there. */
+  @media (forced-colors: active) {
+    select {
+      appearance: auto;
+    }
   }
 </style>

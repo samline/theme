@@ -20,7 +20,7 @@ export default [
     cdnScript: head,
     title: 'One button for dark mode',
     description:
-      'A data-theme-toggle button switches between light and dark from the theme in effect and reports its state with aria-pressed. The choice is remembered.',
+      'Press Dark mode to switch the box between light and dark. A data-theme-toggle button switches between light and dark from the theme in effect and reports its state with aria-pressed. The choice is remembered.',
     files: {
       html: `<button type="button" class="toggle" data-theme-toggle>
   <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align: -0.125em"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg> Dark mode
@@ -45,7 +45,7 @@ createTheme()`,
     cdnScript: head,
     title: 'Let visitors follow their system',
     description:
-      'Buttons with data-theme-set offer light, dark and system, a select offers the same, and both stay in sync. A themechange event reports every change.',
+      'Press Light, System or Dark, or choose in Theme, and both stay in sync. Buttons with data-theme-set offer light, dark and system, and a select offers the same. A themechange event reports every change.',
     files: {
       html: `<div class="group" role="group" aria-label="Theme">
   <button type="button" data-theme-set="light">Light</button>
@@ -65,7 +65,7 @@ createTheme()`,
 .group { display: inline-flex; justify-self: start; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
 .group button { padding: 0.5rem 1rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .group [aria-pressed='true'] { background: var(--accent); color: var(--bg); }
-select { margin-left: 0.5rem; font: inherit; }`,
+select { margin-left: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; font: inherit; }`,
       js: `const status = document.querySelector('#status')
 const show = ({ mode, theme }) => {
   status.textContent = mode === 'system' ? \`Following the system: \${theme}\` : \`Chosen: \${theme}\`
@@ -101,7 +101,7 @@ document.addEventListener('themechange', event => show(event.detail))`,
     },
     title: 'More than light and dark',
     description:
-      'Any number of named themes, written as a class. The script tag names them so a stored choice applies before the first paint, and Theme.auto adds a browser UI color for each one. color-scheme is set for light and dark only.',
+      'Choose Light, Dark or Sepia to restyle the box. Any number of named themes, written as a class. The script tag names them so a stored choice applies before the first paint, and Theme.auto adds a browser UI color for each one. color-scheme is set for light and dark only.',
     files: {
       html: `<fieldset>
   <legend>Theme</legend>
@@ -115,7 +115,8 @@ document.addEventListener('themechange', event => show(event.detail))`,
 .sepia { --bg: #f4ecd8; --fg: #433422; --card: #eadfc4; }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: Georgia, serif; }
 main { display: grid; gap: 1rem; max-width: 32rem; margin: 0 auto; padding: 2rem 1rem; }
-fieldset { display: flex; gap: 1rem; border-radius: 0.75rem; }
+fieldset { display: flex; flex-wrap: wrap; column-gap: 1rem; border-radius: 0.75rem; }
+label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
 .card { padding: 1rem; border-radius: 0.75rem; background: var(--card); }`,
       js: `// Restart with the options a script tag cannot hold. The data-* options
 // on the script tag still apply, so the theme on the page does not change.
