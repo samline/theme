@@ -1,4 +1,4 @@
-import { isBrowser } from '@samline/internal'
+import { isBrowser, mediaQuery } from '@samline/internal'
 import {
   type ThemeMode,
   type ThemeState,
@@ -41,9 +41,6 @@ const removeStored = (key: string | false) => {
   }
 }
 
-const prefersDark = () =>
-  typeof window.matchMedia === 'function' && window.matchMedia(DARK_QUERY).matches
-
 /** Turn transitions off; the returned function restores them once the change is styled. */
 const suppressTransitions = () => {
   const style = document.createElement('style')
@@ -71,7 +68,9 @@ export const createTheme = (options: ThemeOptions = {}): Theme => {
   const listeners = new Set<(state: ThemeState) => void>()
   if (options.onChange) listeners.add(options.onChange)
 
-  const resolve = (mode: ThemeMode) => (mode === SYSTEM ? (prefersDark() ? 'dark' : 'light') : mode)
+  const query = mediaQuery(DARK_QUERY)
+  const resolve = (mode: ThemeMode) =>
+    mode === SYSTEM ? (query?.matches ? 'dark' : 'light') : mode
 
   if (!isBrowser()) {
     const theme = fallback === SYSTEM ? 'light' : fallback
@@ -166,12 +165,11 @@ export const createTheme = (options: ThemeOptions = {}): Theme => {
   // instead of storing a value that would pin the theme against later changes.
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
-    const followsSystem = fallback === SYSTEM && typeof window.matchMedia === 'function'
+    const followsSystem = fallback === SYSTEM && query !== null
     set(followsSystem && next === resolve(SYSTEM) ? SYSTEM : next)
   }
 
   // The system preference only matters while following it.
-  const query = typeof window.matchMedia === 'function' ? window.matchMedia(DARK_QUERY) : null
   const onSystem = () => {
     if (mode === SYSTEM) apply(SYSTEM, true)
   }
