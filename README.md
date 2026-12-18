@@ -30,7 +30,7 @@ pnpm add @samline/theme
 bun add @samline/theme
 ```
 
-Any modern browser; without JavaScript, your default CSS applies. On the server, `createTheme` is inert. No runtime dependencies.
+Any modern browser; without JavaScript, your default CSS applies. On the server, `createTheme` is inert. System mode resolves to `light` and keeps `mode` set to `system`. No runtime dependencies.
 
 ## Quick start
 

@@ -74,7 +74,7 @@ export const createTheme = (options: ThemeOptions = {}): Theme => {
   const resolve = (mode: ThemeMode) => (mode === SYSTEM ? (prefersDark() ? 'dark' : 'light') : mode)
 
   if (!isBrowser()) {
-    const theme = resolve(fallback)
+    const theme = fallback === SYSTEM ? 'light' : fallback
     return {
       mode: fallback,
       theme,

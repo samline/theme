@@ -58,4 +58,10 @@ for (const entry of targets.require) {
 for (const path of paths)
   if (/^dist\/browser\/.*\.global\.js$/.test(path))
     new vm.Script(await readFile(dist(path), 'utf8'), { filename: path })
+for (const api of [await import('@samline/theme'), require('@samline/theme')]) {
+  const theme = api.createTheme()
+  assert.equal(theme.mode, 'system')
+  assert.equal(theme.theme, 'light')
+  theme.destroy()
+}
 console.log(`Published package verified (${paths.size} files).`)

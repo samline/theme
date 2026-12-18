@@ -2,6 +2,12 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- On the server, the default system mode now resolves to light without accessing browser globals.
+
 ## [1.2.0] - 2026-11-27
 
 ### Changed
