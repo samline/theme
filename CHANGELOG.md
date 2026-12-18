@@ -6,6 +6,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 - On the server, the default system mode now resolves to light without accessing browser globals.
 
 ## [1.2.0] - 2026-11-27
