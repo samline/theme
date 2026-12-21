@@ -1,3 +1,4 @@
+import { exampleSelect } from '../shared/lib/example-select'
 import { themeScript } from '@samline/theme'
 
 // Copyable files are complete pages that load the published browser bundle in
@@ -65,7 +66,8 @@ createTheme()`,
 .group { display: inline-flex; justify-self: start; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
 .group button { padding: 0.5rem 1rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .group [aria-pressed='true'] { background: var(--accent); color: var(--bg); }
-select { margin-left: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; font: inherit; }`,
+select { margin-left: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; font: inherit; }
+${exampleSelect('select[data-theme-select]')}`,
       js: `const status = document.querySelector('#status')
 const show = ({ mode, theme }) => {
   status.textContent = mode === 'system' ? \`Following the system: \${theme}\` : \`Chosen: \${theme}\`
