@@ -1,6 +1,6 @@
 {
   "name": "@samline/theme",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Light, dark and system themes without a flash: stored choice, system preference, other tabs, color-scheme and accessible toggle, button, radio and select controls, for vanilla JavaScript, any framework and plain HTML.",
   "keywords": [
     "theme",
@@ -101,7 +101,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@samline/internal": "^1.1.0",
+    "@samline/internal": "^1.1.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",
